@@ -24,7 +24,14 @@ def manual_histogram_equalization(image_array):
     pdf = hist / total_pixels
 
     # 3. Calculate CDF
-    cdf = np.cumsum(pdf)
+ #  cdf = np.cumsum(pdf)
+    
+    
+    cdf = np.zeros_like(pdf, dtype=float)
+    running_sum = 0.0
+    for i in range(len(pdf)):
+       running_sum += pdf[i]
+       cdf[i] = running_sum
 
     # 4. Perform Transformation (using cdf_min normalization)
     cdf_min = cdf[cdf > 0].min()
